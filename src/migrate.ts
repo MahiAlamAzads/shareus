@@ -17,7 +17,7 @@ async function migrate() {
       console.log("filePath1: ", filePath);
       if (files[i] == "migration.sql") {
         const sqlQuery = await fs.readFile(filePath, "utf-8");
-        const res = await pool.query(sqlQuery);
+        const res = await pool.query("BEGIN;\n" + sqlQuery + "\nCOMMIT;");
         const timestamp = new Date()
           .toISOString()
           .replace(/[-:.]/g, "")
